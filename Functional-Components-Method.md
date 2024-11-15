@@ -1,6 +1,4 @@
-## Overview
-
-The Functional Components Method (FCM) is a comprehensive approach for developing, managing, and interacting with software components. FCM emphasizes modularity, reusability, and efficient communication between distinct functional units, called components. It uses a structured framework that includes devices, message queues, state transition tables, and handlers, aiming to create scalable and maintainable software architectures. By adopting FCM, developers can build systems that are easier to debug, test, and extend, ultimately resulting in more robust and flexible applications.
+The Functional Components Method (FCM) is a comprehensive approach for developing, managing, and interacting with software components. FCM emphasizes modularity, reusability, and efficient communication between distinct functional units, called _components_. It uses a structured framework that includes devices, a message queue, state transition tables, and handlers, aiming to create scalable and maintainable software architectures. By adopting FCM, developers can build systems that are easier to debug, test, and extend, ultimately resulting in more robust and flexible applications.
 
 FCM supports the six best practices of software engineering by promoting modularity, clear definitions, visual modeling, and structured communication. These best practices are described in the ["Software Engineering using FCM"](./doc/SoftwareEngineering.md) document.
 

@@ -1,5 +1,3 @@
-## Discussion
-
 ![critic-proponent](https://github.com/user-attachments/assets/c65e12c9-5a13-4c22-802a-fff8229412c3)
 
 **Critic:** The FCM framework introduces additional abstraction layers, complicating the development process. Developers may struggle with these abstractions, leading to increased complexity and inefficiencies.
