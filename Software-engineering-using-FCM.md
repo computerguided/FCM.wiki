@@ -1,5 +1,3 @@
-# Software Engineering using FCM
-
 _The FCM supports the six best practices of software engineering by emphasizing modularity, clear definitions, visual modeling, and structured communication._
 
 ## Introduction
