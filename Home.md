@@ -1,14 +1,25 @@
-The Functional Components Method (FCM) is a comprehensive approach for developing, managing, and interacting with software components. FCM emphasizes modularity, reusability, and efficient communication between distinct functional units, called _components_. It uses a structured framework that includes devices, a message queue, state transition tables, and handlers, aiming to create scalable and maintainable software architectures. By adopting FCM, developers can build systems that are easier to debug, test, and extend, ultimately resulting in more robust and flexible applications.
+The Functional Components Method (FCM) is a comprehensive approach for developing embedded software. By adopting FCM, developers can build systems that are easier to debug, test, and extend, ultimately resulting in more robust and flexible applications.
 
-FCM supports the six best practices of software engineering by promoting modularity, clear definitions, visual modeling, and structured communication. These best practices are described in the ["Software Engineering using FCM"](./doc/SoftwareEngineering.md) document.
+FCM emphasizes modularity, reusability, and efficient communication between distinct functional units, called _components_, which fall into two categories:
+* **Functional components** implement a specific function and reside in a specific state.
+* **Interface handlers** capture asynchronous events and convert these into synchronous messages.
+
+It uses a structured framework that enables the creation of a _device_, which is a collection of components and handlers working together to perform a specific function.
+
+A device includes a message queue, a timer handler, state transition tables, and handlers, aiming to create scalable and maintainable software architectures.
+
+The key ideas are to structure the software in a way that:
+* makes it easier to understand, test, and extend.
+* supports the six best practices of software engineering by promoting modularity, clear definitions, visual modeling, and structured communication.
+* makes operation deterministic by shielding asynchronous operations from the rest of the system.
+
+FCM supports the [_six best practices of software engineering_](https://github.com/computerguided/FCM/wiki/Software-engineering-using-FCM) by promoting modularity, clear definitions, visual modeling, and structured communication.
 
 FCM can be used to specify the software for a device, as explained in the ["FCM Specification Guide"](./doc/FcmSpecificationGuide.md). The concept of _functional components_ is introduced in FCM, with details on deriving a functional component from its role and behavior covered in the ["Designing Components"](./doc/DesigningComponents.md) document.
 
 For an example, see the ["Doors Controlling System"](https://github.com/computerguided/FCM-example).
 
 As a structured method, FCM allows for generating parts of the documentation and code. The [FCM Tools](https://github.com/computerguided/fcm-tools) repository provides tools for this purpose.
-
-The following sections provide a brief overview of FCM classes. For detailed information, refer to the documentation in the [doc](./doc) folder.
 
 For a discussion of FCM from both critics and proponents, see the ["Discussion"](./FCM-discussion.md) section.
 
