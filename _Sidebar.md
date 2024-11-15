@@ -1,2 +1,2 @@
-* [Home](Home.md)
+* [Home](./Home.md)
 * [Discussion](Discussion.md)
