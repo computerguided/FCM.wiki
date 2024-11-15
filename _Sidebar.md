@@ -1,2 +1,2 @@
 * [Home](https://github.com/computerguided/FCM/wiki)
-* [Discussion](Discussion.md)
+* [Discussion](https://github.com/computerguided/FCM/wiki/Discussion)
