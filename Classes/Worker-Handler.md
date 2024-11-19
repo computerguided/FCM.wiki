@@ -20,7 +20,7 @@ In the following sections, we will discuss each of these methods in more detail.
 
 ## Starting
 
-To start the (subclass of the) `FcmWorkerHandler`, the [`start()`](#starting) method must be called, which creates a new thread and invokes the `run()` method, which must be **overridden by the subclass** to define the specific task to be performed.
+To start the (subclass of the) `FcmWorkerHandler`, the `start()` method must be called, which creates a new thread and invokes the `run()` method, which must be **overridden by the subclass** to define the specific task to be performed.
 
 This method returns `true` if the worker successfully starts, or `false` if it is already running.
 
@@ -30,7 +30,7 @@ bool start();
 
 ## Cancelling
 
-A running worker handler can also be canceled using the [`cancel()`](#cancelling) method, which sets the `cancelRequested` flag and waits for the worker thread to finish.
+A running worker handler can also be canceled using the `cancel()` method, which sets the `cancelRequested` flag and waits for the worker thread to finish.
 
 As will be described further below, for this to work, the `run()` method should regularly check the `cancelRequested` flag to determine whether to stop. 
 
