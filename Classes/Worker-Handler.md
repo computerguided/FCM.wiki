@@ -1,5 +1,3 @@
-# Worker Handler
-
 _The abstract `FcmWorkerHandler` class is a subclass of the `FcmAsyncInterfaceHandler` and can be used to implement worker threads. It provides a simple framework to implement long-running tasks without blocking the main thread. This is particularly useful for running complex algorithms that may take significant time to complete._
 
 ## Methods
