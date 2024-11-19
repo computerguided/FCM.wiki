@@ -22,11 +22,6 @@ The FCM classes are shown in the following UML class diagram.
 
 
 
-## Functional Component
-
-The `FcmFunctionalComponent` is the base class for all functional components in the system. It facilitates data and event exchange between components using connected interfaces, which can receive and send messages. It also features a finite-state machine to define component behavior.
-
-More details can be found in ["Functional Component"](./doc/classes/FunctionalComponent.md).
 
 ## Asynchronous Interface Handler
 
