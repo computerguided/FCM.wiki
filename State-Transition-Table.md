@@ -1,10 +1,8 @@
 _The state transition table is a data structure that is used to define the behavior of a functional component. It is a table that contains the states, the messages the functional component can react to, and the actions that are executed when a state transition occurs._
 
----
-
 ## Description
 
-A _state machine_ defines the behavior of a functional component by defining a structured deterministic behavioral model in which a functional component resides in a specific _state_ and can only exit this state and move to another state due to a _message_. Moving from one state to another state is called a _transition_. It is also possible to return to the original state. This is a self-transition.
+A _state machine_ defines the behavior of a Functional Component by defining a structured deterministic behavioral model in which a Functional Component resides in a specific _state_ and can only exit this state and move to another state due to a _message_. Moving from one state to another state is called a _transition_. It is also possible to return to the original state. This is a self-transition.
 
 A state machine can be defined by a _state transition table_. In the FCM described here, this table comprise the following columns:
 
