@@ -1,6 +1,8 @@
-_A device comprises one or more functional components. The following describes the design of a component._
+_A device comprises one or more Functional Components. The following describes the design of a component._
 
-The `FcmFunctionalComponent` is the base class for all functional components in the system. It facilitates data and event exchange between components using connected interfaces, which can receive and send messages. It also features a finite-state machine to define component behavior.
+## Description
+
+The `FcmFunctionalComponent` is the base class for all Functional Components in the system. It facilitates data and event exchange between components using connected interfaces, which can receive and send messages. It also features a finite-state machine to define component behavior.
 
 ## Usage
 
