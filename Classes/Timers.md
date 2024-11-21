@@ -22,4 +22,4 @@ To cancel a running timer, a Functional Component calls its `cancelTimeout()` me
 void cancelTimeout(int timerId);
 ```
 
-When a Functional Component cancels a timer, it is ensured that the `Timeout` message will not be received, even if the timer has already expired and the `Timeout` message is already in the message queue. This is done to avoid race conditions due to longer processing times.
+When a Functional Component cancels a timer, it is ensured that the `Timeout` message will not be received, even if the timer has already expired and the `Timeout` message is already in the message queue. This is done to avoid race conditions in case of longer processing times.
