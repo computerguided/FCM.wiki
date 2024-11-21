@@ -13,10 +13,23 @@ The `FcmWorkerHandler` class is an abstract class, and as such provides the foll
 
 | Method | Description |
 | --- | --- |
+| [`FcmWorkerHandler()`](#constructor) | Constructor. |
+| [`initialize()`](#initialization) | Initializes the worker handler. |
 | [`run()`](#running) | The main function to be executed by the worker thread. |
 | [`prepareFinishedMessage()`](#finishing) | Prepares the "finished" message to be sent upon completion. |
 
 In the following sections, we will discuss each of these methods in more detail.
+
+
+## Constructor
+
+The constructor is used to initialize the worker handler. If the subclass does not define its own constructor, the constructor of the `FcmAsyncInterfaceHandler` is used.
+
+```cpp
+WorkerHandler(const std::string& nameParam,
+                 const FcmSettings& settingsParam = {}) :
+    FcmAsyncInterfaceHandler(nameParam, settingsParam) {}
+```
 
 ## Starting
 
