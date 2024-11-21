@@ -2,15 +2,13 @@ _Functional Components can set and cancel timeouts._
 
 ## Set timeout
 
-To be able to set timeouts, a Functional Component calls its `setTimeout()` method which returns the timer ID.
+To be able to set timeouts, a Functional Component calls its `setTimeout()` method which returns the timer ID, which can be used to cancel the timer.
 
 ```cpp
 [[nodiscard]] int setTimeout(FcmTime timeout);
 ```
 
 Where the `timeout` parameter is the duration of the timer in milliseconds.
-
-The timer ID which can be used to cancel the timer.
 
 ## Timeout message
 
