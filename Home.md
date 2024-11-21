@@ -93,14 +93,14 @@ More details are in ["Timer Handler"](./doc/classes/TimerHandler.md).
 
 Several examples are available in the ["Examples"](./doc/Examples.md) section:
 
-- [Add a state transition](./doc/Examples.md#add-a-state-transition)
-- [Accessing last received message](./doc/Examples.md#accessing-last-received-message)
-- [Replacing if-statements](./doc/Examples.md#replacing-if-statements)
-- [Resending messages](./doc/Examples.md#resending-messages)
-- [Multiple state transition](./doc/Examples.md#multiple-state-transition)
-- [Creating loops](./doc/Examples.md#creating-loops)
-- [Interface multiplication](./doc/Examples.md#interface-multiplication)
-- [Using the timer](./doc/Examples.md#using-the-timer)
-- [Handling switch statements](./doc/Examples.md#handling-switch-statements)
+- [Add a state transition](https://github.com/computerguided/FCM/wiki/Adding-a-state-transition)
+- [Accessing last received message](https://github.com/computerguided/FCM/wiki/Accessing-last-received-message)
+- [Replacing if-statements](https://github.com/computerguided/FCM/wiki/Replacing-if-statements)
+- [Resending messages](https://github.com/computerguided/FCM/wiki/Resending-messages)
+- [Multiple state transition](https://github.com/computerguided/FCM/wiki/Multiple-state-transition)
+- [Creating loops](https://github.com/computerguided/FCM/wiki/Creating-loops)
+- [Interface multiplication](https://github.com/computerguided/FCM/wiki/Interface-multiplication)
+- [Using the timer](https://github.com/computerguided/FCM/wiki/Timers)
+- [Handling switch statements](https://github.com/computerguided/FCM/wiki/Handling-switch-statements)
 
 
