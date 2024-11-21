@@ -12,7 +12,7 @@ Now suppose that the connected database sends regular keep-alive messages to ens
 
 While this is technically correct, it means that the `Database:KeepAliveInd` transition needs to be handled in each state, making both the state diagram and state transition table less straightforward. To handle these types of situations, there are two options that are discussed in the following sections.
 
-### Adding multiple-states transition
+## Adding multiple-states transition
 
 On the coding side, a practical way of adding a multiple-states transition is using the `FCM_ADD_MULTIPLE_STATES_TRANSITION` macro in combination with the concept of the ‘history-state’.
 
