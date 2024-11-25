@@ -22,27 +22,33 @@ The state diagram that could be used to implement this could then be as given be
 The possible code for the transitions is given below.
 
 ```cpp
-FCM_ADD_TRANSITION("Idle", Database, UpdateInd, "Next Client?",
+addTransitionFunction<Database::UpdateInd>("Idle", "Next Client?", [this](const auto& message)
+{
     clientIndex = 0;
-);
-FCM_ADD_TRANSITION("Next Client?", Logical, Yes, "Updating",
+});
+addTransitionFunction<Logical::Yes>("Next Client?", "Updating", [this](const auto& message)
+{
     FCM_CAST_LAST_RECEIVED_MESSAGE(databaseUpdatedInd, Database, UpdatedInd);
-    FCM_PREPARE_MESSAGE(clientUpdateReq, Clients, UpdateReq);
+    
+    auto clientUpdateReq = prepareMessage<Clients::UpdateReq>();
     clientUpdateReq = databaseUpdatedInd->data;
-    FCM_SEND_MESSAGE(clientUpdateReq, Clients, UpdateReq, nextClient);
-);
-FCM_ADD_TRANSITION("Next Client?", Logical, No, "Idle",
+    sendMessage(clientUpdateReq, nextClient);
+});
+addTransitionFunction<Logical::No>("Next Client?", "Idle", [this](const auto& message)
+{
     databaseInterface.updated();
-);
-FCM_ADD_TRANSITION("Updating", Client, UpdatedInd, "Next Client?",
+});
+addTransitionFunction<Client::UpdatedInd>("Updating", "Next Client?", [this](const auto& message)
+{
     clientIndex++;
-);
+});
 ```
 
 The choice-point that needs to be defined is as given below.
 
 ```cpp
-FCM_ADD_CHOICE_POINT("Next client?",
+addChoicePoint("Next client?", [this]()
+{
     return clientIndex < connectedClients;
-);
+});
 ```

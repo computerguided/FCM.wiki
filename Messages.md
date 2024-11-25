@@ -19,10 +19,11 @@ FCM_DEFINE_INTERFACE(Connection,
 
 ## Preparing a message
 
-Before a component can send a message it needs to instantiate the proper class as defined in the corresponding interface file. This is done by the convenience `FCM_PREPARE_MESSAGE` macro:
+Before a component can send a message it needs to instantiate the proper class as defined in the corresponding interface file. This is done by the `prepareMessage()` template method.
 
 ```cpp
-#define FCM_PREPARE_MESSAGE(MESSAGE, INTERFACE, MESSAGE_TYPE)
+template <typename T>
+std::shared_ptr<T> prepareMessage();
 ```
 
 The created local variable as specified in the macro’s `MESSAGE` argument can be used to set the parameters of the message.
@@ -30,7 +31,7 @@ The created local variable as specified in the macro’s `MESSAGE` argument can 
 The example below shows the preparation of the "ConnectAck" message on the "Connection" interface which will be instantiated in the local `connectAckMessage` variable.
 
 ```cpp
-FCM_PREPARE_MESSAGE(connectAckMessage, Connection, ConnectAck);
+auto connectAckMessage = prepareMessage<ConnectAck>();
 ```
 
 ## Setting the parameters of a message
@@ -43,8 +44,8 @@ connectAckMessage.url = "https://example.com";
 
 ## Sending a message
 
-When the parameters of a message are set, it can be sent using the `FCM_SEND_MESSAGE` macro:
+When the parameters of a message are set, it can be sent using the `sendMessage()` method.
 
 ```cpp
-FCM_SEND_MESSAGE(connectAckMessage);
+sendMessage(connectAckMessage);
 ```

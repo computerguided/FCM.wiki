@@ -14,19 +14,22 @@ While this is technically correct, it means that the `Database:KeepAliveInd` tra
 
 ## Adding multiple-states transition
 
-On the coding side, a practical way of adding a multiple-states transition is using the `FCM_ADD_MULTIPLE_STATES_TRANSITION` macro in combination with the concept of the ‘history-state’.
+On the coding side, a practical way of adding a multiple-states transition is using the `addMultipleStatesTransition()` template method in combination with the concept of the ‘history-state’.
 
 ```cpp
-#define FCM_ADD_MULTIPLE_STATES_TRANSITION(STATES, INTERFACE, MESSAGE, NEXT_STATE, ACTION)
+template<typename MessageType, typename Action>
+inline void addMultipleStatesTransition(const std::vector<std::string>& states, const std::string& nextState, Action action)
 ```
 
 The code for the example will then be as given below, where the history-state is indicated by “H”.
 
 ```cpp
-FCM_ADD_MULTIPLE_STATES_TRANSITION(({"Connected", "Removing", "Adding"}), Database, KeepAlive, "H",
+addMultipleStatesTransition<Database::KeepAlive>({"Connected", "Removing", "Adding"}, "H", [this](const auto& message)
+{
     databaseInterface->keepAlive();
-);
+});
 ```
+
 **_Note the use of the parentheses and curly brackets to define the list of states!_**
 
 The result of this is that a transition is added for each one of the listed states. By defining the next-state as “H”, the state machine returns back to the previous state (i.e. creating the self-transition).
@@ -44,9 +47,10 @@ Considering the example, the diagram can be changed as shown below.
 In code this can be added as follows.
 
 ```cpp
-FCM_ADD_TRANSITION("*", Database, KeepAliveInd, "H",
+addTransitionFunction<Database::KeepAliveInd>("*", "H", [this](const auto& message)
+{
     databaseInterface->keepAlive();
-);
+});
 ```
 
 In the state-transition table this can be added as follows.

@@ -91,7 +91,7 @@ The actual behavior of the component is defined by the transitions. These are de
 ```cpp
 void Administrator::setTransitions()
 {
-    FCM_ADD_TRANSITION("Idle", Control, Start, "Processing",
+    addTransitionFunction<Control::Start>("Idle", "Processing", [this](const auto& message)
     {
         // ...Action...
     });
@@ -117,7 +117,7 @@ Inside the component, the choice-points are defined in the `setChoicePoints()` m
 ```cpp
 void Administrator::setChoicePoints()
 {
-    FCM_ADD_CHOICE_POINT("Max clients reached?",
+    addChoicePoint("Max clients reached?", [this]()
     {
         // ...Evaluation function...
     });
@@ -166,7 +166,7 @@ Then the choice-points and transitions are set.
 setChoicePoints();
 ```
 
-In the `setChoicePoints()` method, all the choice-point evaluation functions must be added by calling the `FCM_ADD_CHOICE_POINT` macro.
+In the `setChoicePoints()` method, all the choice-point evaluation functions must be added by calling the `addChoicePoint()` method.
 
 The choice-points are also added to the states list to be able to use this list when checking the transition table which is done in the next step.
 
@@ -174,10 +174,10 @@ The choice-points are also added to the states list to be able to use this list 
 setTransitions();
 ```
 
-Inside the `setTransitions()` method the transitions can be added by calling the `FCM_ADD_TRANSITION` macro, for example as shown below (see [Add a transition](#add-a-transition) for more details).
+Inside the `setTransitions()` method the transitions can be added by calling the `addTransitionFunction()` method, for example as shown below (see [Add a transition](#add-a-transition) for more details).
 
 ```cpp
-FCM_ADD_TRANSITION("Start processing?", Logical, Yes, "Processing",
+addTransitionFunction<Logical::Yes>("Start processing?", "Processing", [this](const auto& message)
 {
     // ...Action...
 });

@@ -49,10 +49,10 @@ for (const auto& client : clients)
 When in the example the “Administrator” component wants to send a message to a specific “Client”, the index must be specified as the second argument in the `FCM_SEND_MESSAGE` macro as shown in the transition code example below.
 
 ```cpp
-FCM_PREPARE_MESSAGE(updateReq, Update, UpdateReq);
+auto updateReq = prepareMessage<Update::UpdateReq>();
 auto clientIndex = indexOfNextClient();
 updateReq->data = pendingData;
-FCM_SEND_MESSAGE(updateReq, clientIndex);
+sendMessage(updateReq, clientIndex);
 ```
 
 ## Receiving a message on a multiplied interface
@@ -60,8 +60,9 @@ FCM_SEND_MESSAGE(updateReq, clientIndex);
 Note that when a message is received on a multiplied interface, the index is part of the default message data. It can be accessed via the `interfaceIndex` member of the message data structure as shown in the transition code example below.
 
 ```cpp
-FCM_ADD_TRANSITION("Updating", Update, UpdateAck, "Next client?",
+addTransitionFunction<Update::UpdateAck>("Updating", "Next client?", [this](const auto& message)
+{
     auto clientIndex = message->interfaceIndex;
     clients[clientIndex]->updated = true;
-);
+});
 ```

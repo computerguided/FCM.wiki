@@ -29,9 +29,10 @@ Using these mechanisms, the state machine can be simplified as shown in the figu
 In this state machine, the “Yes” transition for the “Correct id?” choice-point would be like given below.
 
 ```cpp
-FCM_ADD_TRANSITION("Correct id?", Logical, Yes, "Processing",
+addTransitionFunction<Logical::Yes>("Correct id?", "Processing", [this](const auto& message)
+{
     resendLastReceivedMessage();
-);
+});
 ```
 
 By doing this, the received `Database:AddInd` or `Database:RemoveInd` messages will be received again in the “Processing” state and can be handled because at that point it is ensured that the `id` parameter of the message is correct.
