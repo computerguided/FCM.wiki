@@ -15,9 +15,6 @@ void SomeDevice::initialize()
     // Create asynchronous interface handlers
     // ...
 
-    // Add handlers to the settings
-    // ...
-
     // Create functional components
     // ...
 

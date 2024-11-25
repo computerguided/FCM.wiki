@@ -19,14 +19,12 @@ inline void addTransitionFunction(const std::string& state, const std::string& n
 As an example on how to use this method, consider a component that is waiting for a connection request ("ConnectReq" on the "Transceiving" interface) from a server. When the connection request is received, the component can be transitioned to the next state.
 
 ```cpp
-addTransitionFunction<Transceiving::ConnectReq>("Advertising", "Correct server?",
-    [this](const auto& message)
-    {
-        timerHandler->cancelTimeout(timerId);
-        serverId = message.serverId;
-        connectionId = message.connectionId;
-    }
-);
+addTransitionFunction<Transceiving::ConnectReq>("Advertising", "Correct server?", [this](const auto& message)
+{
+    timerHandler->cancelTimeout(timerId);
+    serverId = message.serverId;
+    connectionId = message.connectionId;
+});
 ```
 
 In the example, the `NEXT_STATE` is specified as “Correct server?”. The question mark indicates that the next state is one of the choice-points, which will be described in the section ["Add a choice-point"](#add-a-choice-point).
@@ -34,9 +32,10 @@ In the example, the `NEXT_STATE` is specified as “Correct server?”. The ques
 Note that when no action is needed, the code can be simplified by using a lambda function that does nothing.
 
 ```cpp
-addTransitionFunction<Transceiving::ConnectReq>("Advertising", "Correct server?",
-    [](const auto& message){}
-);
+addTransitionFunction<Transceiving::ConnectReq>("Advertising", "Correct server?", [](const auto& message)
+{
+    // NOP
+});
 ```
 
 ## Using the `FCM_ADD_TRANSITION` macro

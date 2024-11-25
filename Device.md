@@ -82,6 +82,12 @@ In this method, the following steps are performed:
 3. If the component is an `FcmAsyncInterfaceHandler`, it is added to the settings, using the name as the key.
 4. Returns the created component.
 
+An example of creating a component is shown below.
+
+```cpp
+auto databaseManager = createComponent<FcmFunctionalComponent, FcmSettings>("Database Manager", settings);
+```
+
 ### Connect interfaces
 
 To connect a specific interface between two components, the `FCM_CONNECT_INTERFACE()` macro can be used.

@@ -10,21 +10,5 @@ A subclass will also implement one or more so-called non-blocking interface func
 
 Depending on the asynchronous interface, the handler implements methods to handle asynchronous events. In these event-handler methods, the handler can send messages to the interface.
 
-## Construction
-
-The handler is constructed by supplying a name and optional settings.
-
-```cpp
-FcmAsyncInterfaceHandler(const std::string& nameParam,
-                         const FcmSettings& settingsParam = {}) :
-    FcmBaseComponent(nameParam, settingsParam) {}
-```
-
-## Initialization
-
-The base class has a virtual `initialize()` method that must be implemented by the derived class and is called by the creating device after the handler has been created.
-
-```cpp
-virtual void initialize() = 0;
-```
+The base class has a virtual `initialize()` method that can be overridden by the derived class if special initialization is required.
 
