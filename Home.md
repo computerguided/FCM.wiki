@@ -93,14 +93,14 @@ More details are in ["Timer Handler"](./doc/classes/TimerHandler.md).
 
 Several examples are available in the ["Examples"](./doc/Examples.md) section:
 
-- [Add a state transition](https://github.com/computerguided/FCM/wiki/Adding-state-transitions)
-- [Accessing last received message](https://github.com/computerguided/FCM/wiki/Last-received-message)
-- [Replacing if-statements](https://github.com/computerguided/FCM/wiki/Replacing-if-statements)
-- [Resending messages](https://github.com/computerguided/FCM/wiki/Resending-a-message)
-- [Multiple state transition](https://github.com/computerguided/FCM/wiki/Multiple-state-transition)
-- [Creating loops](https://github.com/computerguided/FCM/wiki/Creating-loops)
-- [Interface multiplication](https://github.com/computerguided/FCM/wiki/Interface-multiplication)
-- [Using the timer](https://github.com/computerguided/FCM/wiki/Timers)
-- [Handling switch statements](https://github.com/computerguided/FCM/wiki/Handling-switch-statements)
+- [[Add a state transition|Adding-state-transitions]]
+- [[Accessing last received message|Last-received-message]]
+- [[Replacing if-statements|Replacing-if-statements]]
+- [[Resending a message|Resending-a-message]]
+- [[Multiple state transition|Multiple-state-transition]]
+- [[Creating loops|Creating-loops]]
+- [[Interface multiplication|Interface-multiplication]]
+- [[Using the timer|Timers]]
+- [[Handling switch statements|Handling-switch-statements]]
 
 
