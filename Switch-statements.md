@@ -33,7 +33,7 @@ FCM_SET_INTERFACE( Responses,
 This interface can then be connected on both ends for the component.
 
 ```cpp
-FCM_CONNECT_INTERFACE(Responses, Requester, Requester);
+connectInterface<Responses>(requester, requester);
 ```
 
 This can be depicted in the component diagram as shown below.
@@ -50,20 +50,20 @@ In the “RequestRsp” transition the value of the parameter is checked and the
 switch message->status 
 {
     case ACCEPTED:
-        FCM_PREPARE_MESSAGE(acceptedInd, Responses, AcceptedInd);
-        FCM_SEND_MESSAGE(acceptedInd);
+        auto acceptedInd = prepareMessage<Responses::AcceptedInd>();
+        sendMessage(acceptedInd);
         break;
     case PENDING:
-        FCM_PREPARE_MESSAGE(pendingInd, Responses, PendingInd);
-        FCM_SEND_MESSAGE(pendingInd);
+        auto pendingInd = prepareMessage<Responses::PendingInd>();
+        sendMessage(pendingInd);
         break;
     case REJECTED:
-        FCM_PREPARE_MESSAGE(rejectedInd, Responses, RejectedInd);
-        FCM_SEND_MESSAGE(rejectedInd);
+        auto rejectedInd = prepareMessage<Responses::RejectedInd>();
+        sendMessage(rejectedInd);
         break;
     default:
-        FCM_PREPARE_MESSAGE(errorInd, Responses, ErrorInd);
-        FCM_SEND_MESSAGE(errorInd);
+        auto errorInd = prepareMessage<Responses::ErrorInd>();
+        sendMessage(errorInd);
         break;
 }
 ```

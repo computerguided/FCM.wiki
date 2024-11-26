@@ -40,13 +40,13 @@ Since in the example the clients are added to a vector, this can be used when co
 ```cpp
 for (const auto& client : clients)
 {
-    FCM_CONNECT_INTERFACE(Update, administrator, client);
+    connectInterface<Update>(administrator, client);
 }
 ```
 
 ## Sending a message on a multiplied interface
 
-When in the example the “Administrator” component wants to send a message to a specific “Client”, the index must be specified as the second argument in the `FCM_SEND_MESSAGE` macro as shown in the transition code example below.
+When in the example the “Administrator” component wants to send a message to a specific “Client”, the index must be specified as the second argument in the `sendMessage()` method as shown in the transition code example below.
 
 ```cpp
 auto updateReq = prepareMessage<Update::UpdateReq>();

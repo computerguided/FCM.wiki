@@ -28,7 +28,7 @@ addTransitionFunction<Database::UpdateInd>("Idle", "Next Client?", [this](const 
 });
 addTransitionFunction<Logical::Yes>("Next Client?", "Updating", [this](const auto& message)
 {
-    FCM_CAST_LAST_RECEIVED_MESSAGE(databaseUpdatedInd, Database, UpdatedInd);
+    auto databaseUpdatedInd = castLastReceivedMessage<Database::UpdatedInd>();
     
     auto clientUpdateReq = prepareMessage<Clients::UpdateReq>();
     clientUpdateReq = databaseUpdatedInd->data;

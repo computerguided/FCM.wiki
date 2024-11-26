@@ -13,12 +13,12 @@ addTransitionFunction<Commands::DataReq>("Awaiting Request", "Request Received",
 {
     if (message->id == myId)
     {
-        auto dataRsp = FCM_PREPARE_MESSAGE(Commands, DataRsp);
+        auto dataRsp = prepareMessage<Commands::DataRsp>();
         sendMessage(dataRsp);
     }
     else
     {
-        auto dataRej = FCM_PREPARE_MESSAGE(Commands, DataRej);
+        auto dataRej = prepareMessage<Commands::DataRej>();
         dataRej->message = "Request with wrong id";
         sendMessage(dataRej);
     }
@@ -42,12 +42,12 @@ addTransitionFunction<Commands::DataReq>("Awaiting Request", "Correct Id?", [thi
 });
 addTransitionFunction<Commands::DataReq>("Correct Id?", Logical, Yes, "Received Request",
 {
-    auto dataRsp = FCM_PREPARE_MESSAGE(Commands, DataRsp);
+    auto dataRsp = prepareMessage<Commands::DataRsp>();
     sendMessage(dataRsp);
 });
 addTransitionFunction<Commands::DataReq>("Correct Id?", Logical, No, "Received Request",
 {
-    auto dataRej = FCM_PREPARE_MESSAGE(Commands, DataRej);
+    auto dataRej = prepareMessage<Commands::DataRej>();
     dataRej->message = "WARNING: request with wrong id";
     sendMessage(dataRej);
 });
@@ -58,7 +58,7 @@ The choice-point that needs to be defined is done as given below.
 ```cpp
 addChoicePoint("Correct Id?", [this]()
 {
-    const auto& dataReq = FCM_CAST_MESSAGE(lastReceivedMessage);
+    auto dataReq = castLastReceivedMessage<Commands::DataReq>();
     return dataReq->id == myId;
 });
 ```

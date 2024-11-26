@@ -10,4 +10,4 @@ When a message is added, the waiting run-loop is notified and the message is add
 
 In some cases a message must be resent by a Functional Component in order to simplify the handling. This can be done by calling the `resendMessage()` method.
 
-Circumstances where this is useful are described in "[Resending a message](https://github.com/computerguided/FCM/wiki/Resending-a-messages.md)".
+Circumstances where this is useful are described in [[Resending a message|Resending-a-message]].

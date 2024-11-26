@@ -90,10 +90,11 @@ auto databaseManager = createComponent<FcmFunctionalComponent, FcmSettings>("Dat
 
 ### Connect interfaces
 
-To connect a specific interface between two components, the `FCM_CONNECT_INTERFACE()` macro can be used.
+To connect a specific interface between two components, the `connectInterface()` template method can be used.
 
 ```cpp
-#define FCM_CONNECT_INTERFACE(INTERFACE, FIRST_COMPONENT, SECOND_COMPONENT)
+template <class Interface>
+connectInterface<Interface>(FIRST_COMPONENT, SECOND_COMPONENT);
 ```
 
 Because the component to connect to can only be a functional component, the `FIRST_COMPONENT` and `SECOND_COMPONENT` are checked to be functional components.

@@ -13,43 +13,37 @@ The key ideas are to structure the software in a way that:
 * supports the six best practices of software engineering by promoting modularity, clear definitions, visual modeling, and structured communication.
 * makes operation deterministic by shielding asynchronous operations from the rest of the system.
 
-FCM supports the [_six best practices of software engineering_](https://github.com/computerguided/FCM/wiki/Software-engineering-using-FCM) by promoting modularity, clear definitions, visual modeling, and structured communication.
+FCM supports the [[_six best practices of software engineering_|Software-engineering]] by promoting modularity, clear definitions, visual modeling, and structured communication.
 
-FCM can be used to specify the software for a device, as explained in the ["FCM Specification Guide"](./doc/FcmSpecificationGuide.md). The concept of _functional components_ is introduced in FCM, with details on deriving a functional component from its role and behavior covered in the ["Designing Components"](./doc/DesigningComponents.md) document.
+FCM can be used to specify the software for a device, as explained in the [[Software specification guide|Software-specification-guide]]. The concept of _functional components_ is introduced in FCM, with details on deriving a functional component from its role and behavior covered in the [[Designing Components|DesigningComponents]].
 
-For an example, see the ["Doors Controlling System"](https://github.com/computerguided/FCM-example).
+For an example, see the [[Doors Controlling System|FCM-example]].
 
 As a structured method, FCM allows for generating parts of the documentation and code. The [FCM Tools](https://github.com/computerguided/fcm-tools) repository provides tools for this purpose.
 
-For a discussion of FCM from both critics and proponents, see the ["Discussion"](./FCM-discussion.md) section.
+For a discussion of FCM from both critics and proponents, see the [[discussion|FCM-discussion]].
 
 ## Functional Component
 
 The `FcmFunctionalComponent` is the base class for all functional components in the system. It facilitates data and event exchange between components using connected interfaces, which can receive and send messages. It also features a finite-state machine to define component behavior.
 
-More details can be found in ["Functional Component"](./doc/classes/FunctionalComponent.md).
+More details can be found in [[Functional Component|Functional-component]].
 
 ## Asynchronous Interface Handler
 
-The `FcmAsyncInterfaceHandler` provides a way to handle asynchronous interfaces synchronously. It has one or more interfaces that can send messages, but not receive them, and it does not include a state machine.
+The `FcmAsyncInterfaceHandler` is the base class for all asynchronous interface handlers. It provides a way to handle asynchronous interfaces synchronously. It has one or more interfaces that can send messages, but not receive them, as such it does not include a state machine.
 
 Functional Components often reference this handler to initiate non-blocking asynchronous operations. The handler can send a message back when the operation is completed.
 
-Details are available in ["Asynchronous Interface Handler"](./doc/classes/AsyncInterfaceHandler.md).
+Details are available in [[Asynchronous Interface Handler|Asynchronous-interface-handler]].
 
 ## Worker Handler
 
-The `FcmWorkerHandler` handles worker threads, with one or more interfaces for sending messages. It does not receive messages or include a state machine.
+The `FcmWorkerHandler` is the base class for all worker handlers. It handles worker threads, with one or more interfaces for sending messages. It does not receive messages or include a state machine.
 
 This handler is used to implement long-running tasks in separate threads. The task is implemented in the `run()` method and can be canceled using the `cancel()` method.
 
-More details are in ["Worker Handler"](./doc/classes/WorkerHandler.md).
-
-## Base Component
-
-The `FcmBaseComponent` is the base class for `FcmFunctionalComponent` and `FcmAsyncInterfaceHandler`. It includes basic attributes common to both classes, such as name, settings, connected interfaces, and a message queue. The base class also provides methods for interface connection, message sending, and accessing settings.
-
-More details are in ["Base Component"](./doc/classes/BaseComponent.md).
+More details are in [[Worker Handler|Worker-handler]].
 
 ## Device
 
@@ -57,43 +51,43 @@ A device is a collection of components and handlers working together to perform 
 
 The `FcmDevice` class provides methods to create, connect, and manage components and handlers. It also has a message queue for communication between components.
 
-More details are in ["Device"](./doc/classes/Device.md).
+More details are in [[Device|Device]].
 
 ## Interfaces
 
 Components and handlers use interfaces to exchange data and events. An interface is defined by a set of messages, typically in its own header file.
 
-More details are in ["Interfaces"](./doc/classes/Interfaces.md).
+More details are in [[Interfaces|Interfaces]].
 
 ## Messages
 
 Messages are data structures used to send data and events between components and handlers. Each message is identified by a name and sent to a receiver via an interface.
 
-More details are in ["Messages"](./doc/classes/Messages.md).
+More details are in [[Messages|Messages]].
 
 ## Message Queue
 
 The message queue is a thread-safe resource created when a device is instantiated. It is used by all components and handlers for message exchange.
 
-More details are in ["Message Queue"](./doc/classes/MessageQueue.md).
+More details are in [[Message Queue|Message-Queue]].
 
 ## State Transition Table
 
 The state transition table defines component behavior by listing states, events, and the corresponding actions for state transitions.
 
-More details are in ["State Transition Table"](./doc/classes/StateTransitionTable.md).
+More details are in [[State Transition Table|State-transition-table]].
 
 ## Timer Handler
 
 The `FcmTimerHandler` provides a controlled way to manage timers. It has an interface to send messages, but not receive them, and does not include a state machine. The timer handler is implemented as a singleton in the `FcmDevice`.
 
-More details are in ["Timer Handler"](./doc/classes/TimerHandler.md).
+More details are in [[Timers|Timers]].
 
-## Examples
+## Functional examples
 
-Several examples are available in the ["Examples"](./doc/Examples.md) section:
+Several functional examples are available:
 
-- [[Add a state transition|Adding-state-transitions]]
+- [[Adding a state transition|Adding-state-transitions]]
 - [[Accessing last received message|Last-received-message]]
 - [[Replacing if-statements|Replacing-if-statements]]
 - [[Resending a message|Resending-a-message]]
@@ -101,6 +95,6 @@ Several examples are available in the ["Examples"](./doc/Examples.md) section:
 - [[Creating loops|Creating-loops]]
 - [[Interface multiplication|Interface-multiplication]]
 - [[Using the timer|Timers]]
-- [[Handling switch statements|Handling-switch-statements]]
+- [[Handling switch statements|Switch-statements]]
 
 

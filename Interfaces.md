@@ -2,7 +2,7 @@ _To be able to exchange data and events, components have a list of connected 'in
 
 ## Description
 
-An interface is a connection between two components. It is a way to [send messages](https://github.com/computerguided/FCM/wiki/Messages) to a Functional Component which can then be handled in its state transition table. An interface is identified by a name and is 'connected' to a component by a pointer to the receiver.
+An interface is a connection between two components. It is a way to [[send messages|Messages]] to a Functional Component which can then be handled in its state transition table. An interface is identified by a name and is 'connected' to a component by a pointer to the receiver.
 
 ## Specifying an interface
 

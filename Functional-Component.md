@@ -56,7 +56,7 @@ These methods are described in detail in the following sections.
 
 ## Initialization
 
-When a device is created, all the Functional Components are initialized as described in more detail in ["Initialization"](https://github.com/computerguided/FCM/wiki/Initialization).
+When a device is created, all the Functional Components are initialized as described in more detail in [[Initialization|Initialization]].
 
 By default, in the initialization, the `setStates()`, `setTransitions()` and `setChoicePoints()` methods are called. The Functional Component needs to override the `initialize()` method to add any additional initialization code.
 
@@ -100,7 +100,7 @@ void Administrator::setTransitions()
 }
 ```
 
-Adding transitions is described in detail in ["Adding state transitions"](https://github.com/computerguided/FCM/wiki/Adding-state-transitions).
+Adding transitions is described in detail in [[Adding state transitions|Adding-state-transitions]].
 
 ## Setting the choice-points
 
@@ -126,7 +126,7 @@ void Administrator::setChoicePoints()
 
 Although the name of a choice-point can be freely chosen, it would be good practice to formulate the name as a closed question that can be answered with "Yes" or "No" and as such have it end with a question mark (for example "Max clients reached?").
 
-Adding choice-points is described in detail in ["Adding a choice-point"](https://github.com/computerguided/FCM/wiki/Adding-a-choice-point).
+Adding choice-points is described in detail in [[Adding a choice-point|Adding-a-choice-point]].
 
 
 ## Initialization
@@ -174,7 +174,7 @@ The choice-points are also added to the states list to be able to use this list 
 setTransitions();
 ```
 
-Inside the `setTransitions()` method the transitions can be added by calling the `addTransitionFunction()` method, for example as shown below (see [Add a transition](#add-a-transition) for more details).
+Inside the `setTransitions()` method the transitions can be added by calling the `addTransitionFunction()` method, for example as shown below (see [[Adding state transitions|Adding-state-transitions]] for more details).
 
 ```cpp
 addTransitionFunction<Logical::Yes>("Start processing?", "Processing", [this](const auto& message)
@@ -210,5 +210,5 @@ As was described earlier, some attributes of the component are used inside state
 
 A transition is uniquely defined by the combination of the state, interface and message. 
 
-How a transition is added is described in detail in ["Adding state transitions"](https://github.com/computerguided/FCM/wiki/Adding-state-transitions).
+How a transition is added is described in detail in [[Adding state transitions|Adding-state-transitions]].
 
