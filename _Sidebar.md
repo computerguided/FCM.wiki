@@ -1,7 +1,7 @@
 * [[Home|Home]]
 ----
 * [[Functional Component|Functional-Component]]
-* [[Asynchronous Message Handling|Asynchronous-Interface-Handler]]
+* [[Asynchronous Interface Handler|Asynchronous-Interface-Handler]]
 * [[Worker Handler|Workers]]
 * [[Timers|Timers]]
 ----
