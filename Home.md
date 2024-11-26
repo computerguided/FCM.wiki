@@ -15,7 +15,7 @@ The key ideas are to structure the software in a way that:
 
 FCM supports the [[six best practices of software engineering|Software-engineering]] by promoting modularity, clear definitions, visual modeling, and structured communication.
 
-FCM can be used to specify the software for a device, as explained in the [[Software specification guide|Software-specification-guide]]. The concept of _functional components_ is introduced in FCM, with details on deriving a functional component from its role and behavior covered in the [[Designing Components|DesigningComponents]].
+FCM can be used to specify the software for a device, as explained in the [[Software specification guide|Software-specification-guide]]. The concept of _functional components_ is introduced in FCM, with details on deriving a [[Functional Component|Functional-Component]] from its role and behavior.
 
 For an example, see the [FCM example repository](https://github.com/computerguided/FCM-example).
 
