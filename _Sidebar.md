@@ -16,7 +16,7 @@
 * [[Creating loops|Creating-loops]]
 * [[Interface multiplication|Interface-multiplication]]
 * [[Last received message|Last-received-message]]
-* [[Multiple state transitions|Multiple-state-transitions]]
+* [[Multiple state transition|Multiple-state-transition]]
 * [[Replacing if-statements|Replacing-if-statements]]
 * [[Resending a message|Resending-a-message]]
 * [[Switch statements|Switch-statements]]
