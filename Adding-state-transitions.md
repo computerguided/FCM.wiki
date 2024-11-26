@@ -1,8 +1,6 @@
 _When defining a Functional Component, the developer needs to add state transitions to define the component's behavior._
 
-## Using the `addTransitionFunction()` template method
-
-The `addTransitionFunction()` is an inline template method defined as follows:
+To add a state transition to the state transition table, the component's `addTransitionFunction()` template method can be called.
 
 ```cpp
 template<typename MessageType, typename Action>
@@ -20,13 +18,13 @@ addTransitionFunction<Transceiving::ConnectReq>("Advertising", "Correct server?"
 });
 ```
 
-In the example, the `NEXT_STATE` is specified as “Correct server?”. The question mark indicates that the next state is one of the choice-points.
+In the example, the `nextState` is specified as “Correct server?”. The question mark indicates that the next state is one of the choice-points.
 
-Note that when no action is needed, the code can be simplified by using a lambda function that does nothing.
+Note that when no action is needed, the code needs to specify that `this` is used as shown below in order to prevent the compiler from generating a warning.
 
 ```cpp
-addTransitionFunction<Transceiving::ConnectReq>("Advertising", "Correct server?", [](const auto& message)
+addTransitionFunction<Transceiving::ConnectReq>("Advertising", "Correct server?", [this](const auto& message)
 {
-    // NOP
+    (void)this;
 });
 ```
