@@ -13,15 +13,15 @@ The key ideas are to structure the software in a way that:
 * supports the six best practices of software engineering by promoting modularity, clear definitions, visual modeling, and structured communication.
 * makes operation deterministic by shielding asynchronous operations from the rest of the system.
 
-FCM supports the [[_six best practices of software engineering_|Software-engineering]] by promoting modularity, clear definitions, visual modeling, and structured communication.
+FCM supports the [[six best practices of software engineering|Software-engineering]] by promoting modularity, clear definitions, visual modeling, and structured communication.
 
 FCM can be used to specify the software for a device, as explained in the [[Software specification guide|Software-specification-guide]]. The concept of _functional components_ is introduced in FCM, with details on deriving a functional component from its role and behavior covered in the [[Designing Components|DesigningComponents]].
 
-For an example, see the [[Doors Controlling System|FCM-example]].
+For an example, see the [FCM example repository](https://github.com/computerguided/FCM-example).
 
 As a structured method, FCM allows for generating parts of the documentation and code. The [FCM Tools](https://github.com/computerguided/fcm-tools) repository provides tools for this purpose.
 
-For a discussion of FCM from both critics and proponents, see the [[discussion|FCM-discussion]].
+For a discussion of FCM from both critics and proponents, see the [[discussion|Discussion]].
 
 ## Functional Component
 
@@ -43,7 +43,7 @@ The `FcmWorkerHandler` is the base class for all worker handlers. It handles wor
 
 This handler is used to implement long-running tasks in separate threads. The task is implemented in the `run()` method and can be canceled using the `cancel()` method.
 
-More details are in [[Worker Handler|Worker-handler]].
+More details are in [[Workers|Workers]].
 
 ## Device
 
