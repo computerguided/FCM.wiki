@@ -1,14 +1,45 @@
-_The abstract `FcmAsyncInterfaceHandler` class provides a way to handle asynchronous interfaces in a synchronous way._
+_To implement the asynchronous interfaces of a device, one or more Asynchronous Interface Handlers (A.I.H.) must be defined. The `FcmAsyncInterfaceHandler` class is the base class for all Asynchronous Interface Handlers._
 
-## Description
+To implement an Asynchronous Interface Handler, the `FCM_ASYNC_INTERFACE_HANDLER` macro can be used.
 
-The default _Asynchronous Interface Handler_, or _handler_ for short, is defined in the `FcmAsyncInterfaceHandler` class which is a subclass of the `FcmBaseComponent` class. It provides a way to handle asynchronous interfaces in a synchronous way.
+```cpp
+FCM_ASYNC_INTERFACE_HANDLER(NAME, ...)
+```
 
-A handler has one or more interfaces on which it can only send messages, but not receive. As such it also has no state-machine.
+The `NAME` is the name of the subclass. The `...` are the _interface functions_ (and other methods and attributes) for the Asynchronous Interface Handler.
 
-A subclass will also implement one or more so-called non-blocking interface functions which can be called by functional components that have been supplied with a reference to the handler.
+As an example, the following defines an `Backend Interface` handler.
 
-Depending on the asynchronous interface, the handler implements methods to handle asynchronous events. In these event-handler methods, the handler can send messages to the interface.
+```cpp
+FCM_ASYNC_INTERFACE_HANDLER(Backend,
+    void connect(const std::string& url);
+    void disconnect();
+    void keepAlive();
+);
+```
 
-The base class has a virtual `initialize()` method that can be overridden by the derived class if special initialization is required.
+This macro will expand to the following code.
+
+```cpp
+class BackendInterface : public FcmAsyncInterfaceHandler 
+{ 
+    public: using FcmAsyncInterfaceHandler::FcmAsyncInterfaceHandler; 
+    void initialize() override; 
+    void connect(const std::string& url); 
+    void disconnect(); 
+    void keepAlive(); 
+};
+```
+
+This subclass will implement a specific asynchronous interface of the device which is reflected in the _name_ of the component when it is created in the device.
+
+An example of creating a component is shown below.
+
+```cpp
+auto backendInterface = createComponent<BackendInterface, FcmSettings>("Backend Interface", settings);
+```
+
+As can be seen, the `initialize()` method is overridden and need to be implemented by the Asynchronous Interface Handler. What this method does depends on the specific implementation.
+
+
 
