@@ -73,9 +73,13 @@ An example is given in the figure below.
 
 ### Uncertainties
 
-When an event's receipt is uncertain, such as in wireless transmission, a dotted open arrow is used. If an event is sent but not received, it is represented with an 'x' instead of an arrowhead, as illustrated in the figures below.
+When an event's receipt is uncertain, such as in wireless transmission, a dotted open arrow is used. 
 
 ![](https://www.plantuml.com/plantuml/img/SoWkIImgAStDuIe0qfd9cGM9UIKAIex99Vb52evAs4ITbBZWyWgwkdPs20a5AmNd_BoyrEGIXQBKmjBKuX8kXzIy5A3n0000)
+
+If an event is sent but not received, it is represented with an 'x' instead of an arrowhead, as illustrated in the figures below.
+
+![](https://www.plantuml.com/plantuml/png/SoWkIImgAStDuIe0qfd9cGM9UIKAIex99Vb52evAs4ITbBZWyWgwkXK8SGKh1UVylBpKv1A5ejJ2qjJY4Yw7rBmKeEa0)
 
 ### Repetitions
 
