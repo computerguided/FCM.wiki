@@ -39,10 +39,10 @@ If so desired, the Functional Component can also be defined using the above synt
 
 This subclass will implement a specific part of behavioral functionality of the device which is reflected in the _name_ of the component when it is created in the device.
 
-An example of creating a component is shown below.
+Creating a Functional Component is done using the [`createComponent()`](Device.md#create-handlers-and-components) template function in the device. An example is shown below.
 
 ```cpp
-auto databaseManager = createComponent<FcmFunctionalComponent, FcmSettings>("Database Manager", settings);
+auto databaseManager = createComponent<FcmFunctionalComponent>("Database Manager", settings);
 ```
 
 As can be seen, the following methods are overridden and need to be implemented by the Functional Component:
